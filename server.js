@@ -17,5 +17,5 @@ setInterval(()=>{for(const[k,r]of rooms)if(Date.now()-r.at>36e5){rooms.delete(k)
 http.createServer((req,res)=>{
   if(req.method==='POST'&&req.url==='/api'){let body='';req.on('data',c=>{body+=c;if(body.length>5e4)req.destroy()});req.on('end',()=>{try{const out=JSON.stringify(handle(JSON.parse(body)));res.writeHead(200,{'content-type':'application/json'});res.end(out)}catch(e){res.writeHead(typeof e==='number'?e:400);res.end()}});return}
   const f=files[req.url.split('?')[0]];if(!f){res.writeHead(404);return res.end()}
-  res.writeHead(200,{'content-type':f[1]+'; charset=utf-8'});fs.createReadStream(path.join(__dirname,'public',f[0])).pipe(res);
+  res.writeHead(200,{'content-type':f[1]+'; charset=utf-8'});fs.createReadStream(path.join(__dirname,fs.existsSync(path.join(__dirname,'public',f[0]))?'public':'',f[0])).pipe(res);
 }).listen(process.env.PORT||3000);
