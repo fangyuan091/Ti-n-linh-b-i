@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: chu-gioi-dau-truong
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
